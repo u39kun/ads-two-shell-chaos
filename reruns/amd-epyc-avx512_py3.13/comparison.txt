@@ -4,166 +4,169 @@ Along orbits in the chaotic layer they grow until the runs follow different traj
 differ (layer_*, tangent_long, layer_convergence, noise_trace), and so do two-orbit estimates near their
 noise floor. Exponents of regular orbits are close to zero, so a small absolute change there can be a large
 relative one. Section 2 sorts the quoted numbers that differ by kind and labels each with where it appears in
-the paper. See App. C of the paper and the README.
+the paper. See App. C 5 of the paper and CROSS_MACHINE.md.
 
 1. Result files (results vs reruns/amd-epyc-avx512_py3.13/results)
   numbers: values compared (run times ignored); differ: how many differ; max rel. diff: |a - b|/max(|a|, |b|, 1e-12);
   structure: "same", or how many entries (keys or list items) exist in only one of the two files, e.g. a
-  field that the current scripts add but an older shipped file lacks, or a different number of stored points.
-  only in: a result file present in one folder only, e.g. a check added after the rerun.
+  field present in one result file but absent from the other, or a different number of stored points.
+  only in: a result file present in one folder only, e.g. a check included in only one run.
   file                                             numbers   differ  max rel. diff  structure
-  bcr_section/bcr_benettin_long.json                    40       16       5.54e-01  same
-  bcr_section/bcr_checks.json                        61203       30       2.18e-02  same
-  bcr_section/bcr_fig7.json                        1468860        0       0.00e+00  same
-  bcr_section/bcr_fig7_t1000.json                    73485        0       0.00e+00  same
-  bcr_section/bcr_ftle.json                          18078    17951       1.36e-03  same
-  bcr_section/bcr_overtaking.json                     4800     3447       5.99e-01  1460 entries
+  bcr_section/bcr_benettin_long.json                    40       16       9.52e-01  same
+  bcr_section/bcr_checks.json                        61215       30       5.68e-02  same
+  bcr_section/bcr_fig7.json                        1568154        0       0.00e+00  same
+  bcr_section/bcr_fig7_t1000.json                    78468        0       0.00e+00  same
+  bcr_section/bcr_ftle.json                          18078    17954       3.78e-03  same
+  bcr_section/bcr_overtaking.json                     5402      240       3.33e-04  same
   bcr_section/bcr_reversal.json                         76        0       0.00e+00  same
-  bcr_section/bcr_section.json                      125988       20       1.22e-03  same; 2 text values differ
-  bcr_section/bcr_wba.json                            6298     3113       4.87e-01  same
+  bcr_section/bcr_section.json                      126025    74610       4.66e-03  same; 2 text values differ
+  bcr_section/bcr_wba.json                            6442     3137       2.18e-02  same
   bcr_section/boundary_rates.json                     1327      710       1.69e+00  83 entries; 35 text values differ
-  bcr_section/chart_check.json                         239      129       6.85e-10  same
+  bcr_section/chart_check.json                         239      130       6.85e-10  same
   bcr_section/collapse_criterion.json                 1095       72       1.10e-06  same
   bcr_section/collapse_delay.json                     8020       56       4.31e-01  same; 1 text values differ
-  bcr_section/curve_smoothness.json                     29       21       9.46e-07  same
-  bcr_section/delta_scan.json                       271102      202       7.59e-01  same
-  bcr_section/delta_scan_C.json                     271170      204       1.64e+00  same
+  bcr_section/curve_smoothness.json                     29       21       5.90e-07  same
+  bcr_section/delta_scan.json                       277845      210       6.01e-01  same
+  bcr_section/delta_scan_C.json                     277913      207       1.89e+00  same
   bcr_section/ends_followup.json                       598      350       6.75e-09  same
-  bcr_section/family_long.json                      180433   179486       2.22e-03  same
-  bcr_section/jacobian_check.json                    20435     2017       1.04e-10  same
-  bcr_section/layer_convergence.json                 94028    91961       1.94e+00  same
+  bcr_section/family_long.json                      185519   184992       9.77e-04  same
+  bcr_section/jacobian_check.json                    20208     1980       5.05e-10  same
+  bcr_section/layer_convergence.json                 94028    90988       1.99e+00  same
   bcr_section/layer_delta.json                        1461      459       1.15e+00  same
-  bcr_section/layer_refine.json                     144821   144362       1.48e+00  same
-  bcr_section/layer_scan.json                       145157   144506       8.16e-01  same
+  bcr_section/layer_refine.json                     144821   136480       1.84e+00  same
+  bcr_section/layer_scan.json                       145157   134812       8.85e-01  same
   bcr_section/layer_tangent_delta.json              326882   325164       8.43e-01  same
-  bcr_section/layer_tangent_example.json            177921   174022       8.03e-01  same
+  bcr_section/layer_tangent_example.json            177921    29540       1.28e-06  same
   bcr_section/layer_tangent_extend.json              48130    48081       2.00e+00  12032 entries; 4 text values differ
-  bcr_section/layer_tangent_family.json              87410    13906       4.96e-09  same
-  bcr_section/noise_trace.json                         814      812       9.82e-01  same
-  bcr_section/section_domain.json                     1358        2       1.48e-15  same
-  bcr_section/section_overview.json                  10722       87       1.11e-14  same
+  bcr_section/layer_tangent_family.json              89838    14807       8.53e-09  same
+  bcr_section/noise_trace.json                         814      671       9.73e-01  same
+  bcr_section/section_domain.json                     1353        0       0.00e+00  same
+  bcr_section/section_overview.json                  10766       91       7.64e-14  same
   bcr_section/survey.json                            52463    16220       3.32e-05  same
   bcr_section/survey_checks.json                       352       76       4.18e-01  same
   bcr_section/survey_ends.json                       49619    15434       1.32e-08  same
-  bcr_section/tangent_long.json                      40155    40070       6.03e-01  same
-  bcr_section/tangent_refinement.json                 7430     7241       5.07e-01  same
+  bcr_section/tangent_long.json                      40155    40037       1.28e-06  same
+  bcr_section/tangent_refinement.json                 7430     7191       1.28e-06  same
   paper/bcr_critical.json                              329        3       1.86e-16  same
-  paper/bcr_crossings.json                            7159     6917       5.48e-03  same
-  paper/bcr_lyapunov.json                           120190    96040       2.04e-02  same
-  paper/bcr_lyapunov_C.json                         120190    96046       2.49e-02  same
-  paper/bcr_validation.json                           2152        6       6.36e-14  same
+  paper/bcr_crossings.json                            7162     6901       1.30e-02  same
+  paper/bcr_lyapunov.json                           120190    96024       9.64e-03  same
+  paper/bcr_lyapunov_C.json                         120190    96024       9.92e-02  same
+  paper/bcr_validation.json                           2150        5       6.36e-14  same
   paper/independent_check.json                         182       64       9.86e-01  same
   paper/two_shell_measure.json                          30       16       6.18e-01  same
   42 result files in both; 0 only in results; 0 only in reruns/amd-epyc-avx512_py3.13/results.
 
 2. Numbers quoted with the figures and tables (figure_numbers.json; figures in figs_compare/reference and figs_compare/rerun)
+  fig_bcr_overview: 9 reference-only entries (shared addendum inputs; excluded)
+  table_edge: 426 reference-only entries (shared addendum inputs; excluded)
+  fig_bcr_survey: 240 reference-only entries (shared addendum inputs; excluded)
+  chart_check_numbers: 7 reference-only entries (shared addendum inputs; excluded)
   section                 numbers identical     <1e-9     <1e-6     <1e-3     <1e-2    >=1e-2
   fig_crossings                 6         2         4         0         0         0         0
-  fig_bcr_lyapunov            240        96        24       109        11         0         0
-  fig_bcr_section             124        96        26         0         0         0         2
-  fig_bcr_delta               256       189        27         0         1         7        32
-  fig_bcr_layer               363       173        12        25        62        13        78
+  fig_bcr_lyapunov            240        96        19       100        25         0         0
+  fig_bcr_section             122        91        29         0         0         0         2
+  fig_bcr_delta               270       199        30         0         1         8        32
+  fig_bcr_layer               363       184       144        35         0         0         0
   fig_bcr_layer_delta         380       108        55        35        54        36        92
-  fig_bcr_overview             39        34         5         0         0         0         0
+  fig_bcr_overview             39        35         4         0         0         0         0
   fig_bcr_survey              178       134        34         1         3         4         2
   fig_bcr                       4         4         0         0         0         0         0
-  table_edge                  121        81        36         0         0         0         4
-  table_convergence            84         0         1         0         7         2        74
-  table_refinement             12         0         4         0         0         0         8
-  wba_numbers                 136        32        73        20         4         4         3
-  domain_clock_numbers        106        94         6         1         2         1         2
+  table_convergence            84         0         4         2         4         3        71
+  table_refinement             12         0         9         3         0         0         0
+  wba_numbers                 101        27        50        19         4         1         0
+  domain_clock_numbers        112       100         6         1         2         1         2
   ends_followup_numbers        34        20        14         0         0         0         0
-  chart_check_numbers          27        18         9         0         0         0         0
-  family_long_numbers          13         5         6         2         0         0         0
+  chart_check_numbers          27        17        10         0         0         0         0
+  family_long_numbers          13         5         7         0         1         0         0
 
   What differs, by kind (quoted numbers differing by more than a relative 1e-6):
-    exponents, reach, and return times of chaotic orbits (expected to differ)      241  
-    two-orbit and finite-difference estimates on regular orbits (noise floor)       94  largest absolute difference 4.5e-03 per return
-    variational-tangent exponents of regular orbits (close to zero)                117  largest absolute difference 2.0e-05 per return
-    everything else (fixed points, nudge test, geometry, validation)                54  largest relative difference 4.2e-01
+    exponents, reach, and return times of chaotic orbits (expected to differ)      165  
+    two-orbit and finite-difference estimates on regular orbits (noise floor)       95  largest absolute difference 2.8e-03 per return
+    variational-tangent exponents of regular orbits (close to zero)                 43  largest absolute difference 2.7e-06 per return
+    everything else (fixed points, nudge test, geometry, validation)                45  largest relative difference 8.1e-02
   Starts classified differently (late-block exponent above or below 0.003 per return): 1
     Fig. 6, delta = 0.012, start 0.1 on the outer side: 2.82e-03 in the reference, 3.17e-03 in the rerun
 
   Largest relative differences (top 40). Relative difference: |reference - rerun| / max(|reference|,
   |rerun|); values from the reference (the paper) and the rerun, with where each appears in the paper.
-  Exponents are per return; Tables 2 and 3 are shown in their printed units of 1e-3 per return.
-    1.84e+00  Table 3, row "d0 = 1e-9", column "R+, 0.07" (regular orbit, two-orbit estimate)
-              reference 0.488, rerun -0.409, difference 0.9 (units of 1e-3 per return, as printed)
-    1.47e+00  Table 3, row "d0 = 1e-8", column "R+, 0.07" (regular orbit, two-orbit estimate)
-              reference 0.126, rerun -0.266, difference 0.39 (units of 1e-3 per return, as printed)
-    8.55e-01  Table 3, row "d0 = 1e-9", column "R+, 0.01" (regular orbit, two-orbit estimate)
-              reference 1.31, rerun 0.191, difference 1.1 (units of 1e-3 per return, as printed)
-    7.66e-01  Table 3, row "d0 = 1e-10 (scans)", column "example" (regular orbit, two-orbit estimate)
-              reference 1.06, rerun 0.247, difference 0.81 (units of 1e-3 per return, as printed)
-    7.54e-01  Table 3, row "separation along (1, -1)", column "example" (regular orbit, two-orbit estimate)
-              reference 0.972, rerun 0.239, difference 0.73 (units of 1e-3 per return, as printed)
+  Exponents are per return; Table II and archive figs/table_convergence.tex use units of 1e-3 per return.
+    1.98e+00  Archive figs/table_convergence.tex (App. C 2), row "every 50 returns", column "example" (regular orbit, two-orbit estimate)
+              reference -0.288, rerun 0.283, difference 0.57 (units of 1e-3 per return, as printed)
+    1.38e+00  Archive figs/table_convergence.tex (App. C 2), row "d0 = 1e-9", column "R-, 0.02" (regular orbit, two-orbit estimate)
+              reference 1.83, rerun -0.689, difference 2.5 (units of 1e-3 per return, as printed)
+    1.31e+00  Archive figs/table_convergence.tex (App. C 2), row "max step 0.01", column "example" (regular orbit, two-orbit estimate)
+              reference -0.255, rerun 0.83, difference 1.1 (units of 1e-3 per return, as printed)
+    1.15e+00  Archive figs/table_convergence.tex (App. C 2), row "rtol = 1e-11", column "example" (regular orbit, two-orbit estimate)
+              reference -0.0519, rerun 0.346, difference 0.4 (units of 1e-3 per return, as printed)
+    1.01e+00  Archive figs/table_convergence.tex (App. C 2), row "rtol = 1e-13", column "example" (regular orbit, two-orbit estimate)
+              reference 0.91, rerun -0.00659, difference 0.92 (units of 1e-3 per return, as printed)
+    9.21e-01  Archive figs/table_convergence.tex (App. C 2), row "separation along (1, -1)", column "example" (regular orbit, two-orbit estimate)
+              reference 0.301, rerun 0.0238, difference 0.28 (units of 1e-3 per return, as printed)
+    7.87e-01  Archive figs/table_convergence.tex (App. C 2), row "d0 = 1e-8", column "R+, 0.0001" (chaotic orbit)
+              reference 7.91, rerun 37.1, difference 29 (units of 1e-3 per return, as printed)
+    7.81e-01  Archive figs/table_convergence.tex (App. C 2), row "d0 = 1e-7", column "R+, 0.0001" (chaotic orbit)
+              reference 8.46, rerun 38.6, difference 30 (units of 1e-3 per return, as printed)
+    7.54e-01  Archive figs/table_convergence.tex (App. C 2), row "d0 = 1e-9", column "R+, 0.0001" (chaotic orbit)
+              reference 9.25, rerun 37.7, difference 28 (units of 1e-3 per return, as printed)
     7.50e-01  Fig. 6a, delta = 0.02, start 0.03 from the saddle on the inner side: late-block exponent (chaotic orbit)
               reference 0.00451, rerun 0.018, difference 0.014 (per return)
+    7.40e-01  Archive figs/table_convergence.tex (App. C 2), row "d0 = 1e-6", column "R+, 0.0001" (chaotic orbit)
+              reference 10.8, rerun 41.3, difference 31 (units of 1e-3 per return, as printed)
     7.22e-01  Fig. 6a, delta = 0.006, start 0.07 from the saddle on the inner side: late-block exponent (chaotic orbit)
               reference 0.0133, rerun 0.0037, difference 0.0096 (per return)
-    7.15e-01  Table 3, row "renormalized every return", column "R-, 0.02" (regular orbit, two-orbit estimate)
-              reference 3.11, rerun 0.887, difference 2.2 (units of 1e-3 per return, as printed)
-    7.10e-01  Fig. 3c, start M- 0.001 from the saddle: late-block exponent (chaotic orbit)
-              reference 0.0368, rerun 0.0107, difference 0.026 (per return)
-    7.07e-01  Table 3, row "separation along (1, -1)", column "R+, 0.07" (regular orbit, two-orbit estimate)
-              reference 1.77, rerun 0.517, difference 1.3 (units of 1e-3 per return, as printed)
-    6.98e-01  Table 3, row "rtol = 1e-11", column "example" (regular orbit, two-orbit estimate)
-              reference 0.282, rerun 0.934, difference 0.65 (units of 1e-3 per return, as printed)
-    6.81e-01  Fig. 3c, start R+ 1e-09 from the saddle: late-block exponent (chaotic orbit)
-              reference 0.0149, rerun 0.0467, difference 0.032 (per return)
-    6.61e-01  Table 3, row "d0 = 1e-9", column "R-, 0.02" (regular orbit, two-orbit estimate)
-              reference 0.175, rerun 0.514, difference 0.34 (units of 1e-3 per return, as printed)
-    6.55e-01  Fig. 3c, start R- 0.001 from the saddle: late-block exponent (chaotic orbit)
-              reference 0.0462, rerun 0.0159, difference 0.03 (per return)
+    6.97e-01  Archive figs/table_convergence.tex (App. C 2), row "d0 = 1e-8", column "R-, 0.02" (regular orbit, two-orbit estimate)
+              reference -0.355, rerun -0.108, difference 0.25 (units of 1e-3 per return, as printed)
+    6.56e-01  Archive figs/table_convergence.tex (App. C 2), row "d0 = 1e-10 (scans)", column "R+, 0.07" (regular orbit, two-orbit estimate)
+              reference 0.261, rerun 0.757, difference 0.5 (units of 1e-3 per return, as printed)
+    6.34e-01  Archive figs/table_convergence.tex (App. C 2), row "d0 = 1e-11", column "R+, 0.07" (regular orbit, two-orbit estimate)
+              reference 4.47, rerun 1.63, difference 2.8 (units of 1e-3 per return, as printed)
     6.18e-01  Fig. 6b, delta = 0.02, start 0.003 from the saddle on the outer side: late-block exponent (chaotic orbit)
               reference 0.0461, rerun 0.0176, difference 0.028 (per return)
-    6.05e-01  Fig. 3c, start M+ 0.0001 from the saddle: late-block exponent (chaotic orbit)
-              reference 0.0404, rerun 0.0159, difference 0.024 (per return)
-    6.03e-01  Fig. 3d, long run of the start R+ 0.1: exponent over returns 10000-50000 (regular orbit, variational tangent)
-              reference 3.31e-05, rerun 1.31e-05, difference 2e-05 (per return)
-    5.98e-01  Fig. 3d, long run of the start M- 0.0001: exponent over returns 10000-50000 (chaotic orbit)
-              reference 0.0126, rerun 0.0313, difference 0.019 (per return)
-    5.78e-01  Table 3, row "rtol = 1e-11", column "R-, 0.02" (regular orbit, two-orbit estimate)
-              reference 0.698, rerun 1.65, difference 0.96 (units of 1e-3 per return, as printed)
-    5.70e-01  Table 3, row "max step 0.01", column "R+, 0.07" (regular orbit, two-orbit estimate)
-              reference 0.719, rerun 0.309, difference 0.41 (units of 1e-3 per return, as printed)
-    5.58e-01  Fig. 3c, start M- 0.001 from the saddle: exponent after 6000 returns (chaotic orbit)
-              reference 0.0383, rerun 0.0169, difference 0.021 (per return)
-    5.55e-01  Fig. 3c, start R+ 1e-09 from the saddle: exponent after 6000 returns (chaotic orbit)
-              reference 0.0217, rerun 0.0487, difference 0.027 (per return)
-    5.54e-01  Table 3, row "rtol = 1e-13", column "example" (regular orbit, two-orbit estimate)
-              reference 0.285, rerun 0.639, difference 0.35 (units of 1e-3 per return, as printed)
-    5.54e-01  Fig. 2c, BCR's example, long two-orbit run 2: final exponent (regular orbit, two-orbit estimate)
-              reference 0.000206, rerun 0.000461, difference 0.00026 (per return)
+    6.01e-01  App. B 3 c, type (ii) at delta = 0.037: two-orbit exponent after 4000 returns (regular orbit, two-orbit estimate)
+              reference 0.00102, rerun 0.00255, difference 0.0015 (per return)
+    5.96e-01  Archive figs/table_convergence.tex (App. C 2), row "separation along (1, -1)", column "R+, 0.0001" (chaotic orbit)
+              reference 19.2, rerun 47.4, difference 28 (units of 1e-3 per return, as printed)
+    5.96e-01  Archive figs/table_convergence.tex (App. C 2), row "d0 = 1e-10 (scans)", column "R+, 0.0001" (chaotic orbit)
+              reference 19.2, rerun 47.4, difference 28 (units of 1e-3 per return, as printed)
+    5.91e-01  Archive figs/table_convergence.tex (App. C 2), row "separation along (1, -1)", column "R-, 0.02" (regular orbit, two-orbit estimate)
+              reference 1.17, rerun 2.85, difference 1.7 (units of 1e-3 per return, as printed)
+    5.90e-01  Archive figs/table_convergence.tex (App. C 2), row "renormalized every return", column "example" (regular orbit, two-orbit estimate)
+              reference 0.0798, rerun 0.195, difference 0.11 (units of 1e-3 per return, as printed)
+    5.62e-01  Archive figs/table_convergence.tex (App. C 2), row "every 50 returns", column "M-, 0.0001" (chaotic orbit)
+              reference 42.1, rerun 18.4, difference 24 (units of 1e-3 per return, as printed)
+    5.58e-01  Archive figs/table_convergence.tex (App. C 2), row "every 50 returns", column "R+, 0.0001" (chaotic orbit)
+              reference 17.4, rerun 39.4, difference 22 (units of 1e-3 per return, as printed)
+    5.54e-01  Archive figs/table_convergence.tex (App. C 2), row "rtol = 1e-11", column "R-, 0.02" (regular orbit, two-orbit estimate)
+              reference 3.45, rerun 1.54, difference 1.9 (units of 1e-3 per return, as printed)
     5.48e-01  Fig. 6a, delta = 0.02, start 0.001 from the saddle on the inner side: late-block exponent (chaotic orbit)
               reference 0.0257, rerun 0.0569, difference 0.031 (per return)
-    5.45e-01  Table 3, row "every 50 returns", column "R+, 0.07" (regular orbit, two-orbit estimate)
-              reference 0.762, rerun 0.347, difference 0.42 (units of 1e-3 per return, as printed)
     5.35e-01  Fig. 6b, delta = 0.02, start 0.02 from the saddle on the outer side: late-block exponent (chaotic orbit)
               reference 0.0354, rerun 0.0165, difference 0.019 (per return)
-    5.34e-01  Fig. 3c, start M+ 0.0001 from the saddle: exponent after 6000 returns (chaotic orbit)
-              reference 0.0419, rerun 0.0195, difference 0.022 (per return)
-    5.12e-01  Fig. 3c, start R- 0.001 from the saddle: exponent after 6000 returns (chaotic orbit)
-              reference 0.043, rerun 0.021, difference 0.022 (per return)
+    5.27e-01  App. B 3 c, type (ii): range of two-orbit exponents after 4000 returns (inner shell expanding; regular orbits, two-orbit estimates)
+              reference -0.000226, rerun -0.000107, difference 0.00012 (per return)
+    5.13e-01  Archive figs/table_convergence.tex (App. C 2), row "d0 = 1e-11", column "example" (regular orbit, two-orbit estimate)
+              reference 1.95, rerun 0.947, difference 1 (units of 1e-3 per return, as printed)
+    5.13e-01  Archive figs/table_convergence.tex (App. C 2), row "d0 = 1e-9", column "example" (regular orbit, two-orbit estimate)
+              reference 0.207, rerun 0.101, difference 0.11 (units of 1e-3 per return, as printed)
     5.09e-01  Fig. 6a, delta = 0.02, start 0.03 from the saddle on the inner side: exponent after 6000 returns (chaotic orbit)
               reference 0.00821, rerun 0.0167, difference 0.0085 (per return)
-    4.98e-01  Fig. 3c, start M+ 1e-05 from the saddle: late-block exponent (chaotic orbit)
-              reference 0.0211, rerun 0.0419, difference 0.021 (per return)
+    5.08e-01  App. B 3 c, type (ii) at delta = 0.009: two-orbit exponent after 4000 returns (regular orbit, two-orbit estimate)
+              reference 0.00158, rerun 0.000778, difference 0.0008 (per return)
     4.90e-01  Fig. 6a, delta = 0.006, start 0.07 from the saddle on the inner side: exponent after 6000 returns (chaotic orbit)
               reference 0.0131, rerun 0.00667, difference 0.0064 (per return)
-    4.89e-01  Fig. 3c, start M- 1e-05 from the saddle: late-block exponent (chaotic orbit)
-              reference 0.0399, rerun 0.0204, difference 0.02 (per return)
-    4.89e-01  Fig. 3c, start M+ 1e-07 from the saddle: late-block exponent (chaotic orbit)
-              reference 0.0468, rerun 0.024, difference 0.023 (per return)
-    4.87e-01  Table 3, row "d0 = 1e-8", column "R-, 0.02" (regular orbit, two-orbit estimate)
-              reference -0.522, rerun -0.268, difference 0.25 (units of 1e-3 per return, as printed)
-    4.77e-01  Fig. 5d, type (ii) at delta = 0.026: two-orbit exponent after 4000 returns (regular orbit, two-orbit estimate)
-              reference 0.000765, rerun 0.00146, difference 0.0007 (per return)
-    4.69e-01  Table 3, row "renormalized every return", column "M-, 0.0001" (chaotic orbit)
-              reference 33.3, rerun 17.6, difference 16 (units of 1e-3 per return, as printed)
     4.62e-01  Fig. 6a, delta = 0.02, start 0.02 from the saddle on the inner side: late-block exponent (chaotic orbit)
               reference 0.0489, rerun 0.0263, difference 0.023 (per return)
-    4.60e-01  Fig. 3d, long run of the start M- 0.0001: exponent after 50000 returns (chaotic orbit)
-              reference 0.0168, rerun 0.0311, difference 0.014 (per return)
-    4.59e-01  Table 3, row "d0 = 1e-8", column "R+, 0.01" (regular orbit, two-orbit estimate)
-              reference 0.135, rerun 0.25, difference 0.11 (units of 1e-3 per return, as printed)
+    4.53e-01  Archive figs/table_convergence.tex (App. C 2), row "rtol = 1e-13", column "R-, 0.02" (regular orbit, two-orbit estimate)
+              reference 2.76, rerun 1.51, difference 1.3 (units of 1e-3 per return, as printed)
+    4.49e-01  Fig. 6b, delta = 0.02, start 0.003 from the saddle on the outer side: exponent after 6000 returns (chaotic orbit)
+              reference 0.0469, rerun 0.0258, difference 0.021 (per return)
+    4.44e-01  Fig. 6a, delta = 0.006, start 0.001 from the saddle on the inner side: late-block exponent (chaotic orbit)
+              reference 0.0298, rerun 0.0165, difference 0.013 (per return)
+    4.44e-01  Archive figs/table_convergence.tex (App. C 2), row "d0 = 1e-9", column "R+, 0.01" (regular orbit, two-orbit estimate)
+              reference 0.938, rerun 1.69, difference 0.75 (units of 1e-3 per return, as printed)
+    4.31e-01  Fig. 6a, delta = 0.012, start 0.02 from the saddle on the inner side: exponent after 6000 returns (chaotic orbit)
+              reference 0.0204, rerun 0.0358, difference 0.015 (per return)
+    4.30e-01  Fig. 6a, delta = 0.012, start 0.02 from the saddle on the inner side: late-block exponent (chaotic orbit)
+              reference 0.0166, rerun 0.0292, difference 0.013 (per return)
+    4.26e-01  Archive figs/table_convergence.tex (App. C 2), row "d0 = 1e-10 (scans)", column "R-, 0.02" (regular orbit, two-orbit estimate)
+              reference 1.61, rerun 2.81, difference 1.2 (units of 1e-3 per return, as printed)

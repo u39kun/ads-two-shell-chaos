@@ -1,0 +1,68 @@
+[OK ] 1 junction: beta_+ = (f_- - f_+ - nu^2)/(2 nu)
+[OK ] 1 junction: beta_- = (f_- - f_+ + nu^2)/(2 nu)
+[OK ] 1 junction: beta_- = (M_+ - M_-)/mu + mu/(2R)
+[OK ] 1 junction: beta_+ = (M_+ - M_-)/mu - mu/(2R)
+[OK ] 1 junction: Eq. (junction): M_+ - M_- = mu beta_- - mu^2/(2R)
+[OK ] 1 junction: Eq. (potential): v^2 = beta_-^2 - f_- = -V(R) in AdS
+[OK ] 1 junction: u.u = -1 with dt/dtau = beta/f (metric -dtau^2 = -f dt^2 + dR^2/f)
+[OK ] 1 junction: n.n = 1, u.n = 0
+[OK ] 1 junction: grad R . grad R = f
+[OK ] 1 junction: u . grad R = v (tangential), n . grad R = beta (normal)
+[OK ] 1 junction: X = dR/dt = (dR/dtau)/(dt/dtau) = f v/beta
+[OK ] 2 flight: Omega unchanged by M_mid-dependent reference shifts t_i -> t_i + c_i(M_mid)
+[OK ] 2 flight: flight (t_A, t_B) -> (t_A + s, t_B + s) at fixed M_mid preserves Omega
+[OK ] 2 flight: iota_V Omega = (dt_B - dt_A) ^ dM_mid
+[OK ] 2 flight: L_V (iota_V Omega) = d iota_V iota_V Omega + iota_V d iota_V Omega = 0
+[OK ] 2 flight: the flight map between two transverse surfaces preserves the flux form iota_V Omega
+[OK ] 2 flight: crossing surface r_A(t_A) = r_B(t_B) is transverse to V iff X_A - X_B != 0
+[OK ] 2 flight: d tau_i/dR at fixed M_mid = 1/X_i
+[OK ] 2 flight: pullback of iota_V Omega to (R, M_mid) = (1/X_B - 1/X_A) dR ^ dM_mid = omega
+[OK ] 2 flight: near a simple fold v^2 = -V'(R_t) (R - R_t) + O((R - R_t)^2), so v ~ sqrt(distance)
+[OK ] 2 flight: an inverse-square-root density is integrable: int_0^eps dx/sqrt(c x) = 2 sqrt(eps/c)
+[OK ] 3 crossing: gamma = -u_A.u_B = (beta_A beta_B - v_A v_B)/f
+[OK ] 3 crossing: S = u_A.n_B = (beta_B v_A - beta_A v_B)/f and u_B.n_A = -S
+[OK ] 3 crossing: n_A.n_B = gamma
+[OK ] 3 crossing: gamma^2 - S^2 = 1 (cosh and sinh of the relative rapidity)
+[OK ] 3 crossing: jump across A: J = -nu_A n_A has u.J = 0 and n.J = -nu_A
+[OK ] 3 crossing: jump across B: J = -nu_B n_B has u.J = 0 and n.J = -nu_B
+[OK ] 3 crossing: junction A: n_A . grad R inside A = beta_A + nu_A, f_in = (beta_A + nu_A)^2 - v_A^2
+[OK ] 3 crossing: junction B: n_B . grad R outside B = beta_B - nu_B, f_out = (beta_B - nu_B)^2 - v_B^2
+[OK ] 3 crossing: beta_A = (f_in - f - nu_A^2)/(2 nu_A)
+[OK ] 3 crossing: beta_B = (f - f_out + nu_B^2)/(2 nu_B)
+[OK ] 3 crossing: after the crossing, A and B border the new middle region: k_new = k_out + nu_A n_A
+[OK ] 3 crossing: f' = f_in + f_out - f - 2 nu_A nu_B gamma
+[OK ] 3 crossing: Eq. (crossing): M' = M_in + M_out - M + mu_A mu_B gamma/R (any k(R))
+[OK ] 3 crossing: v_A' = v_A - nu_B S (A moves from inside B to outside)
+[OK ] 3 crossing: v_B' = v_B - nu_A S (B moves from outside A to inside)
+[OK ] 3 crossing: each shell's v is continuous across its own sheet: v_A' = u_A.k_out, v_B' = u_B.k_in
+[OK ] 3 crossing: beta_i' = n_i . grad R in the new middle region satisfies beta_i'^2 = v_i'^2 + f'
+[OK ] 3 crossing: identity 1: S' = S (and gamma' = gamma)
+[OK ] 3 crossing: identity 2: g = 1/X_B - 1/X_A = S/(v_A v_B)
+[OK ] 3 crossing: identity 2: g' = 1/X_B' - 1/X_A' = S'/(v_A' v_B')
+[OK ] 3 crossing: d beta_A/df = -1/(2 nu_A), d beta_B/df = 1/(2 nu_B)
+[OK ] 3 crossing: dv_A/df = -(beta_A + nu_A)/(2 nu_A v_A)
+[OK ] 3 crossing: dv_B/df = (beta_B - nu_B)/(2 nu_B v_B)
+[OK ] 3 crossing: f S^2 = v_A^2 + v_B^2 - 2 gamma v_A v_B
+[OK ] 3 crossing: dgamma/df = -S (nu_A v_A + nu_B v_B - nu_A nu_B S)/(2 nu_A nu_B v_A v_B)
+[OK ] 3 crossing: df'/df = -1 - 2 nu_A nu_B dgamma/df = -(v_A - nu_B S)(v_B - nu_A S)/(v_A v_B)
+[OK ] 3 crossing: identity 3: df'/df = -v_A' v_B'/(v_A v_B)
+[OK ] 3 crossing: D preserves the constraints beta_i^2 = v_i^2 + f
+[OK ] 3 crossing: D holds f_in and f_out fixed (D f_in = D f_out = 0)
+[OK ] 3 crossing: df'/df from the geometric f' = |grad R|^2 in the new middle region agrees
+[OK ] 3 crossing: dM'/dM at fixed R, M_in, M_out = df'/df (df_k = -(2/R) dM_k)
+[OK ] 3 crossing: g' dM'/dM = -g
+[OK ] 3 crossing: crossing map (R, M) -> (R, M'(R, M)) pulls g' dR^dM' back to g' (dM'/dM)|_R dR^dM
+[OK ] 3 crossing: B inside (labels exchanged): S_B = -S, and still g' dM'/dM = -g for g = 1/X_B - 1/X_A
+[OK ] 3 crossing: Ida-Nakao radicands equal (2 nu_A v_A)^2 and (2 nu_B v_B)^2
+[OK ] 3 crossing: Ida-Nakao Eq. (3.19) equals f'
+[OK ] 4 section: A inside: dE_A ^ dt_A + dE_B ^ dt_B = (dt_B - dt_A) ^ dM_mid = iota_V Omega
+[OK ] 4 section: B inside: the energy-time form is -iota_V Omega
+[OK ] 4 section: head-on: X_A > 0 > X_B gives g < 0 and |g| = 1/X_A + 1/|X_B| (sum of transit times)
+[OK ] 4 section: weighted radius u = int_{R*}^R |g| ds: du ^ dM = |g| dR ^ dM
+[OK ] 4 section: F^*(g dR ^ dM) = g(F(x)) det DF(x) dR ^ dM
+[OK ] 4 section: A is inside after n crossings iff n is even, and then (-1)^n = 1
+[OK ] 4 section: pullbacks compose: det(J2 J1) = det J2 det J1, so multipliers multiply
+[OK ] 4 section: F^* omega = omega gives det DF(x) = g(x)/g(F(x)) > 0 (g < 0 at both ends)
+[OK ] control: a sign-flipped dgamma/df is rejected
+66/66 steps pass
+ALL STEPS OF THE DERIVATION PASS SYMBOLICALLY

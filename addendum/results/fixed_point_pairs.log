@@ -1,0 +1,6 @@
+delta 0.006: two elliptic points, max residual 4.88e-15
+delta 0.012: two elliptic points, max residual 9.99e-16
+delta 0.02: two elliptic points, max residual 1.33e-15
+delta 0.03: two elliptic points, max residual 5.00e-15
+delta 0.037: two elliptic points, max residual 7.66e-15
+wrote addendum/results/fixed_point_pairs.json

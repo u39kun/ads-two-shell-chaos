@@ -1,0 +1,13 @@
+delta 0.006: tips R = 0.223611, 2.428539; 240 starts, 0 not admissible
+delta 0.01: tips R = 0.217577, 2.429175; 240 starts, 0 not admissible
+delta 0.012: tips R = 0.214421, 2.429493; 240 starts, 0 not admissible
+delta 0.014: tips R = 0.211159, 2.429811; 240 starts, 0 not admissible
+delta 0.017: tips R = 0.206041, 2.430288; 240 starts, 0 not admissible
+delta 0.02: tips R = 0.200606, 2.430764; 240 starts, 0 not admissible
+delta 0.022: tips R = 0.196773, 2.431081; 240 starts, 0 not admissible
+delta 0.024: tips R = 0.192742, 2.431399; 240 starts, 0 not admissible
+delta 0.026: tips R = 0.188475, 2.431716; 240 starts, 0 not admissible
+delta 0.028: tips R = 0.183926, 2.432032; 240 starts, 0 not admissible
+delta 0.03: tips R = 0.179029, 2.432349; 240 starts, 0 not admissible
+delta 0.037: tips R = 0.157038, 2.433456; 240 starts, 0 not admissible
+wrote addendum/results/tip_sampling/geometry.json

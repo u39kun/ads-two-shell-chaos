@@ -6,7 +6,18 @@ Reads bcr_fig6_separation.npy (t, |Delta R_1|) and bcr_fig6_initial.npy
 Writes OUT.npz with t, archived, copied, and corrected separations in the paper's
 L = 1 units, and OUT.json with reconstruction diagnostics.
 
-usage (from code/): python addendum/bcr_fig6.py addendum/results/bcr_fig6"""
+Also reads bcr_fig6_replay_copied.npy and bcr_fig6_replay_corrected.npy from addendum/data/:
+rows (t, R_1 from R_i = 20, R_1 from R_i = 20.001) of the Mathematica replays of BCR's notebook
+with its own sign rule and with the signed crossing update, at the archive's sample times.
+These reference replays use AccuracyGoal = PrecisionGoal = 12 and WorkingPrecision = 30,
+the settings that reproduce the archive.
+OUT.json records their rms separation differences from the archive and from this reconstruction.
+The independent-reconstruction check uses bcr_fig6_replay_{copied,corrected}_g15w30.npy
+(AccuracyGoal = PrecisionGoal = 15, WorkingPrecision = 30). Additional saved settings
+are included in the diagnostic comparisons.
+All replay input arrays use BCR's L = 20 units; reported differences use L = 1 units.
+
+usage (from the repository root): python addendum/bcr_fig6.py addendum/results/bcr_fig6"""
 
 import json
 import os
@@ -23,8 +34,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 L, W = 20.0, 0.2
 TOTAL, MASS = 0.6, 0.54
 R_START, R_NEARBY = 20.0, 20.001
-RTOL, RTOL_REFINED = 2e-11, 2e-13
+RTOL, RTOL_REFINED = 1e-12, 2e-13
 CUTOFFS = (50, 100, 200, 400, 640)  # paper's time units
+# Mathematica replay settings (AccuracyGoal = PrecisionGoal, WorkingPrecision): the reference replays, and the
+# data-file suffix of each other setting available for the copied and the corrected rule
+REFERENCE_SETTINGS = (12, 30)
+SWEEP = {"copied": {"g15w30": (15, 30), "g15w20": (15, 20), "g12w20": (12, 20), "g12w25": (12, 25)},
+         "corrected": {"g15w30": (15, 30), "g15w20": (15, 20)}}
 
 
 class ShellModel:
@@ -122,6 +138,11 @@ def first_difference(events):
     return next((e for e in events if e["copied_signs"] != e["corrected_signs"]), None)
 
 
+def sign_differences(events):
+    return [dict(crossing=e["crossing"], t=e["t"] / L, R=e["r"] / L)
+            for e in events if e["copied_signs"] != e["corrected_signs"]]
+
+
 def crossing_check(model):
     """gamma_AB across the first crossing at which the two rules differ, at the refined tolerance."""
     _, events = model.integrate(R_START, 1000.0, "corrected", rtol=RTOL_REFINED)
@@ -173,8 +194,40 @@ def main():
         print(f"{rule}: {len(start_events)} and {len(nearby_events)} crossings to t = {times[-1] / L:g}")
     t_run = time.time() - t0
     t, archived = times / L, archived / L
-    differ = [dict(crossing=e["crossing"], t=e["t"] / L, R=e["r"] / L)
-              for e in crossings["copied"][0] if e["copied_signs"] != e["corrected_signs"]]
+    start_errors, nearby_errors = map(sign_differences, crossings["copied"])
+    rms = lambda a, b: {str(c): float(np.sqrt(np.mean((a - b)[t <= c] ** 2))) for c in CUTOFFS}
+    early_end = 43.2 / L  # sample window ending just before the first crossing at t = 2.1622
+
+    def replay_separation(rule, suffix=""):
+        rows = np.load(os.path.join(HERE, "data", f"bcr_fig6_replay_{rule}{suffix}.npy"))
+        if rows.shape != (len(times), 3) or not np.allclose(rows[:, 0], times, rtol=0, atol=1e-9):
+            raise RuntimeError("the Mathematica replay is not at the archive's sample times")
+        return np.abs(rows[:, 1] - rows[:, 2]) / L
+
+    def settings(goals, precision):
+        return dict(AccuracyGoal=goals, PrecisionGoal=goals, WorkingPrecision=precision)
+
+    def copied_comparison(sep):
+        return dict(
+            rms_vs_archived=rms(sep, archived),
+            rms_vs_reconstruction=rms(sep, separation["copied"]),
+            max_separation=float(sep.max()),
+            before_first_crossing=dict(
+                t_end=early_end,
+                max_abs_difference=float(np.max(np.abs(sep[t <= early_end] - archived[t <= early_end]))),
+            ),
+        )
+
+    replay = {rule: replay_separation(rule) for rule in ("copied", "corrected")}
+    key = lambda goals, precision: f"goals{goals}_wp{precision}"
+    copied_sweep = {key(*REFERENCE_SETTINGS): dict(settings(*REFERENCE_SETTINGS), **copied_comparison(replay["copied"]))}
+    corrected_sweep = {key(*REFERENCE_SETTINGS): dict(
+        settings(*REFERENCE_SETTINGS), rms_vs_reconstruction=rms(replay["corrected"], separation["corrected"]))}
+    for suffix, pair in SWEEP["copied"].items():
+        copied_sweep[key(*pair)] = dict(settings(*pair), **copied_comparison(replay_separation("copied", "_" + suffix)))
+    for suffix, pair in SWEEP["corrected"].items():
+        corrected_sweep[key(*pair)] = dict(settings(*pair), rms_vs_reconstruction=rms(
+            replay_separation("corrected", "_" + suffix), separation["corrected"]))
     result = dict(
         inferred_parameters=dict(M=float(fit.x[0]), m=float(fit.x[1])),
         parameters=dict(M=TOTAL, m=MASS, M_mid=TOTAL / 2, w=W, L=L, R_i=[R_START, R_NEARBY], rtol=RTOL,
@@ -185,16 +238,26 @@ def main():
                             corrected=float(separation["corrected"].max())),
         rms_copied_vs_archived={str(c): float(np.sqrt(np.mean((separation["copied"] - archived)[t <= c] ** 2)))
                                 for c in CUTOFFS},
-        copied_run_sign_differences=differ,
+        copied_run_sign_differences=start_errors,
+        copied_nearby_run_sign_differences=nearby_errors,
         first_sign_difference=crossing_check(model),
+        mathematica_replay=dict(
+            reference_settings=settings(*REFERENCE_SETTINGS),
+            rms_copied_vs_archived=rms(replay["copied"], archived),
+            rms_copied_vs_reconstruction=rms(replay["copied"], separation["copied"]),
+            rms_corrected_vs_reconstruction=rms(replay["corrected"], separation["corrected"]),
+            copied_settings_sweep=copied_sweep,
+            corrected_settings_sweep=corrected_sweep,
+        ),
     )
     np.savez_compressed(out + ".npz", t=t, archived=archived, copied=separation["copied"],
                         corrected=separation["corrected"])
     with open(out + ".json", "w") as f:
         json.dump(result, f, indent=1)
-    for key in ("max_separation", "rms_copied_vs_archived", "first_sign_difference"):
+    for key in ("max_separation", "rms_copied_vs_archived", "first_sign_difference", "mathematica_replay"):
         print(key, json.dumps(result[key], indent=1))
-    print(f"crossings in the copied-sign run where the rules differ: {[d['crossing'] for d in differ]}")
+    for orbit, errors in (("unperturbed", start_errors), ("perturbed", nearby_errors)):
+        print(f"{orbit} copied-sign crossings where the rules differ: {[e['crossing'] for e in errors]}")
     print(f"wrote {out}.npz and {out}.json; integration {t_run:.0f} s, total {time.time() - t0:.0f} s")
 
 

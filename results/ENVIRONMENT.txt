@@ -1,8 +1,8 @@
-Reference results: the whole pipeline (run_all.sh) run from an empty results/ folder.
+Reference results: the main pipeline (run_core.sh) run from an empty results/ folder.
 
 Machine:   Intel Core i9-14900K (24 cores, 32 threads; AVX2, no AVX-512)
 OS:        Ubuntu 24.04.5 LTS
-Python:    3.13.17
+Python:    3.13.18
 
 Packages (pip list in the virtual environment):
 contourpy       1.4.0

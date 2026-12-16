@@ -1,22 +1,22 @@
 {
  "tangent_factor_range": [
-  0.11575415070446418,
-  8.603104787999316
+  0.11449979544139192,
+  8.680934403896456
  ],
  "1e-12": {
-  "max_abs_log_ratio": 3.9754633401708297,
-  "median_abs_log_ratio": 0.11316694755999919,
-  "exponent": 0.06843433705350356
+  "max_abs_log_ratio": 4.231862649183827,
+  "median_abs_log_ratio": 0.11765195845412432,
+  "exponent": 0.0740642383758952
  },
  "1e-10": {
-  "max_abs_log_ratio": 2.648686115974244,
-  "median_abs_log_ratio": 0.020185873285441365,
-  "exponent": 0.005255630618623003
+  "max_abs_log_ratio": 3.182532216517744,
+  "median_abs_log_ratio": 0.03329937963287549,
+  "exponent": 0.005219804485178426
  },
  "1e-08": {
-  "max_abs_log_ratio": 0.2375886143227688,
-  "median_abs_log_ratio": 0.0004197672148562752,
-  "exponent": 0.00221064296138223
+  "max_abs_log_ratio": 1.2063428949572366,
+  "median_abs_log_ratio": 0.0005151408994878678,
+  "exponent": 0.0022396348158751325
  },
- "tangent_exponent": 0.0021903302681799274
+ "tangent_exponent": 0.002044852919116857
 }

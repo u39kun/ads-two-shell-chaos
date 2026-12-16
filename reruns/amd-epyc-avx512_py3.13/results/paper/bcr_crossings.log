@@ -1,15 +1,15 @@
 wrote results/paper/bcr_crossings.json
-ordinary: return 2.162382256 to 6.487034854, 2 crossings
-  t-t0= 0.000000, R=0.674375, selected, incoming pair=['A', 'B'], dR/dt=[np.float64(0.9185815549184545), np.float64(-0.929633503293343)]
-  t-t0= 2.161971, R=1.006921, opposite_head_on, incoming pair=['B', 'A'], dR/dt=[np.float64(-1.2437855858294349), np.float64(1.3166937572678206)]
-  t-t0= 4.324653, R=0.666413, selected, incoming pair=['A', 'B'], dR/dt=[np.float64(0.8950751418605887), np.float64(-0.9354903995434314)]
-overtaking: return 45.326761157 to 61.922087937, 8 crossings
-  t-t0= 0.000000, R=0.477969, selected, incoming pair=['A', 'B'], dR/dt=[np.float64(0.01605958530686624), np.float64(-0.8891081053026879)]
-  t-t0= 2.048124, R=1.079506, overtaking, incoming pair=['B', 'A'], dR/dt=[np.float64(0.29845027823659814), np.float64(1.6568615277364351)]
-  t-t0= 4.150743, R=0.624755, overtaking, incoming pair=['A', 'B'], dR/dt=[np.float64(-0.24286239916955166), np.float64(-1.0583451493653218)]
-  t-t0= 6.120570, R=0.742333, overtaking, incoming pair=['B', 'A'], dR/dt=[np.float64(0.3389400811794115), np.float64(1.1899398739922111)]
-  t-t0= 8.207591, R=0.939712, overtaking, incoming pair=['A', 'B'], dR/dt=[np.float64(-0.360902945276682), np.float64(-1.4589214208553105)]
-  t-t0= 10.216998, R=0.519446, overtaking, incoming pair=['B', 'A'], dR/dt=[np.float64(0.1177041904691253), np.float64(0.9289908257157486)]
-  t-t0= 12.346008, R=1.224209, overtaking, incoming pair=['A', 'B'], dR/dt=[np.float64(-0.057070202401366066), np.float64(-1.8805595479276038)]
-  t-t0= 14.438266, R=0.453784, opposite_head_on, incoming pair=['B', 'A'], dR/dt=[np.float64(-0.12054303454497003), np.float64(0.8492371019283843)]
-  t-t0= 16.595327, R=1.325739, selected, incoming pair=['A', 'B'], dR/dt=[np.float64(0.4660499459283525), np.float64(-2.0133552859385526)]
+ordinary: return 2.162205050 to 6.486510953, 2 crossings
+  t-t0= 0.000000, R=0.674439, selected, incoming pair=['A', 'B'], dR/dt=[np.float64(0.9192443718424568), np.float64(-0.9302670588514114)]
+  t-t0= 2.161808, R=1.006920, opposite_head_on, incoming pair=['B', 'A'], dR/dt=[np.float64(-1.2446790968626469), np.float64(1.317495290053965)]
+  t-t0= 4.324306, R=0.666478, selected, incoming pair=['A', 'B'], dR/dt=[np.float64(0.8957602139463647), np.float64(-0.9361028218434309)]
+overtaking: return 45.324960308 to 61.920717036, 8 crossings
+  t-t0= 0.000000, R=0.477228, selected, incoming pair=['A', 'B'], dR/dt=[np.float64(0.017862959512077073), np.float64(-0.8887146346656325)]
+  t-t0= 2.049323, R=1.082166, overtaking, incoming pair=['B', 'A'], dR/dt=[np.float64(0.2966331405038955), np.float64(1.661678241547805)]
+  t-t0= 4.151968, R=0.622837, overtaking, incoming pair=['A', 'B'], dR/dt=[np.float64(-0.24133379464739876), np.float64(-1.0566377121709767)]
+  t-t0= 6.122803, R=0.744919, overtaking, incoming pair=['B', 'A'], dR/dt=[np.float64(0.3405119118679389), np.float64(1.1936794881395825)]
+  t-t0= 8.209267, R=0.937062, overtaking, incoming pair=['A', 'B'], dR/dt=[np.float64(-0.36180743665613846), np.float64(-1.4558868758129162)]
+  t-t0= 10.218568, R=0.520372, overtaking, incoming pair=['B', 'A'], dR/dt=[np.float64(0.12003188776773313), np.float64(0.9304926459266097)]
+  t-t0= 12.346953, R=1.223022, overtaking, incoming pair=['A', 'B'], dR/dt=[np.float64(-0.06134958612238035), np.float64(-1.8798542340724034)]
+  t-t0= 14.439051, R=0.453692, opposite_head_on, incoming pair=['B', 'A'], dR/dt=[np.float64(-0.11861013776932786), np.float64(0.849695744825746)]
+  t-t0= 16.595757, R=1.326076, selected, incoming pair=['A', 'B'], dR/dt=[np.float64(0.46243876650343135), np.float64(-2.0154899647610263)]

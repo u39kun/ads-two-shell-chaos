@@ -1,6 +1,7 @@
-"""Generate Table 4 from the numbers exported by make_figures_bcr.py.
+"""Generate Table I from make_figures_bcr.py and the archived tip-confirmation block rates.
 
-usage (from code/): python addendum/make_table_criteria.py figs/figure_numbers.json figs/table_criteria.tex
+usage (from the repository root): python addendum/make_table_criteria.py figs/figure_numbers.json figs/table_criteria.tex
+                    --checks addendum/results/tip_sampling/checks.json
 """
 
 import argparse
@@ -16,20 +17,29 @@ def scientific(value):
     return power if mantissa == "1" else rf"{mantissa}\times{power}"
 
 
-def table_criteria(numbers):
+def late_blocks(checks):
+    """Blocks 2-4 at both settings: least confirmed rate and largest control magnitude."""
+    chaotic, control = [], []
+    for row in checks["rows"]:
+        late = [b for s in ("default", "tight") for b in row["tangent"][s]["blocks"][1:]]
+        (control if row["control"] else chaotic).extend(late)
+    return min(chaotic), max(abs(b) for b in control)
+
+
+def table_criteria(numbers, checks):
     growth = numbers["ends_followup_numbers"]["linear_growth"]
     radial_threshold = scientific(numbers["fig_bcr_layer"]["threshold"])
     survey_threshold = scientific(numbers["fig_bcr_survey"]["threshold"])
-    minimum_rate = scientific(numbers["table_edge"]["tips"]["blocks"][0])
+    chaotic_min, control_max = (scientific(x) for x in late_blocks(checks))
     radial_growth = scientific(growth["per_return_2000_6000"])
     block_growth = growth["blocks_2_to_4"]
-    block_range = rf"$({min(block_growth) * 1e4:.1f}$--${max(block_growth) * 1e4:.1f})\times10^{{-4}}$ (blocks 2--4)"
+    block_range = rf"$({min(block_growth) * 1e4:.1f}$--${max(block_growth) * 1e4:.1f})\times10^{{-4}}$"
 
-    # The regular-like and fine-grid thresholds are analysis choices, not measured values.
+    # The regular-like and tip-grid thresholds are analysis choices, not measured values.
     regular_threshold, end_threshold = 1e-3, 1e-2
     rows = [
         (
-            r"Radial cuts, chaos test (Secs.~\ref{sec:layer},~\ref{sec:layerdelta})",
+            r"Cuts through the saddle, chaos test (Secs.~\ref{sec:layer},~\ref{sec:layerdelta})",
             "exponent per return, returns 2000--6000",
             rf"$> {radial_threshold}$",
             rf"${radial_growth}$",
@@ -47,27 +57,36 @@ def table_criteria(numbers):
             rf"${scientific(growth['survey_T4_T'])}$",
         ),
         (
-            r"Fine grids at the ends, chaos detection (Sec.~\ref{sec:survey})",
+            r"Tip grids, screening (Sec.~\ref{sec:survey})",
             r"rate per unit time, $[500, 2000]$",
             rf"$> {scientific(end_threshold)}$",
             rf"${scientific(growth['ends_T4_T'])}$",
         ),
         (
-            r"Table~\ref{tab:edge}, chaotic starts",
-            "rate per unit time, four successive 5000-unit blocks, default and tighter settings",
-            rf"positive in every block at both settings (observed $\ge {minimum_rate}$)",
+            r"Confirmation of ranked tip-grid orbits (Sec.~\ref{sec:survey})",
+            "rate per unit time, time blocks 2--4 of four nominal 5000-unit time blocks, default and tighter settings",
+            rf"$> {survey_threshold}$ in every time block at both settings",
             block_range,
         ),
     ]
     return (
         r"""\begin{table}[!tbp]
 \centering\small
-\caption{Orbit-classification criteria and supporting checks.
-Exponents and rates come from the variational tangent, with the Euclidean norm in $(R, 3\Mmid/\delta)$;
-time windows use middle-region Schwarzschild time.
-Linear growth: reference value for a tangent norm growing linearly over the stated window.}
+\caption{Orbit-classification criteria using the variational tangent and Euclidean norm in
+$(R,3\Mmid/\delta)$; times are middle-region Schwarzschild times.
+Windows and linear-growth references use nominal endpoints; measured rates use actual elapsed times between
+bounding returns. Linear growth: norm proportional to returns or time.
+On the radial cuts of Sec.~\ref{sec:layerdelta}, exponents $10^{-3}$--$10^{-2}$ per return receive longer follow-up.
+The regular-like test requires small absolute growth; the chaos test requires large positive growth,
+leaving a range for further assessment. Finite-time contraction alone does not establish regularity.
+Confirmation compares persistent growth at relative tolerance $10^{-12}$ and maximum step 0.02 (default)
+with $10^{-13}$ and 0.005 (tighter); it does not require convergence of rates in individual time blocks.
+"""
+        + rf"In time blocks 2--4 at both settings, confirmed orbits have rates $\ge {chaotic_min}$, "
+        + rf"and controls have magnitudes $\le {control_max}$."
+        + r"""}
 \label{tab:criteria}
-\begin{tabular}{>{\raggedright}p{0.24\textwidth}>{\raggedright}p{0.29\textwidth}>{\raggedright}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}}
+\begin{tabular}{>{\raggedright}p{0.22\textwidth}>{\raggedright}p{0.27\textwidth}>{\raggedright}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}}
 \toprule
 Use & Quantity and window & Criterion & Linear growth \\
 \midrule
@@ -85,9 +104,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("numbers", type=Path, help="figure_numbers.json from make_figures_bcr.py")
     parser.add_argument("output", type=Path, help="output LaTeX table")
+    parser.add_argument(
+        "--checks",
+        type=Path,
+        required=True,
+        help="checks.json from addendum/tip_sampling.py confirm (archived block rates)",
+    )
     args = parser.parse_args()
     numbers = json.loads(args.numbers.read_text())
-    table = table_criteria(numbers)
+    checks = json.loads(args.checks.read_text())
+    table = table_criteria(numbers, checks)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(table)
     print(f"wrote {args.output}")

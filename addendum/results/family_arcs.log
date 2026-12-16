@@ -1,0 +1,4 @@
+23-return elliptic cycle: [0.44798915142390955, 0.009010960642487987], trace 1.776355
+delta 0.024, rtol 1e-12, step 0.02: [{'tmax': 20000.0, 'headon_points': 3667, 'groups': 58}, {'tmax': 100000.0, 'headon_points': 18375, 'groups': 2}]
+delta 0.024, rtol 1e-13, step 0.01: [{'tmax': 20000.0, 'headon_points': 3667, 'groups': 58}, {'tmax': 100000.0, 'headon_points': 18374, 'groups': 2}]
+wrote addendum/results/family_arcs.json

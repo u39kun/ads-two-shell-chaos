@@ -1,23 +1,23 @@
-"""Addendum: BCR's Fig. 5 (Brito, Cardoso & Rocha, PRD 94, 024003) reproduced from the BCR-5 orbit (Fig. 10, App. B).
+"""Addendum: BCR's Fig. 5 (Brito, Cardoso & Rocha, PRD 94, 024003) reproduced from the BCR-5 orbit (Fig. 9, Sec. V).
 
-The orbit of Sec. 3.3: region masses 0, 0.015, 0.03, shells with m = 0.00815 and w = 0.2, both at R_i = 1, the inner
+The orbit of Sec. III C: region masses 0, 0.015, 0.03, shells with m = 0.9*20^(-0.4)*0.03 (bcr5.py) and w = 0.2, both at R_i = 1, the inner
 shell contracting and the outer expanding (the initially separating assignment, bcr_lyapunov.initial with start D).
 Reference solver n_shells.py with relative tolerance 1e-12, absolute tolerance 1e-14 and maximum step 0.02, in the
 static time t of the region between the shells (BCR's evolution variable), to t = 1000. Both shells are sampled every
 0.02 from the dense output; dR/dt = Rdot f / sqrt(Rdot^2 + f) with Rdot = dR/dtau and f = 1 - 2 M_mid/R + R^2, as in
 independent_check.py. As in BCR's figure, R1 and R2 are the outermost and innermost radius by position, not by
 material shell.
-(a) (R1, R2). (b) (dR/dt, R) for both, with BCR's two inset windows of the outermost shell, drawn as lines.
-The opposite assignment is this run backward in time and gives the same broad projected structure (Sec. 3.3 and the
-Fig. 10 caption), so it is not run here.
+(dR/dt, R) for both, with BCR's two inset windows of the outermost shell, drawn as lines.
+The opposite assignment is this run backward in time and gives the same broad projected structure, so it is not
+run here.
 
 Prints the ranges of the plotted variables.
 TMAX (default 1000) sets the run length; by 5000 the points fill the region (not used in the paper).
-usage (from code/): python addendum/bcr_fig5.py OUT.pdf [TMAX]"""
+usage (from the repository root): python addendum/bcr_fig5.py OUT.pdf [TMAX]"""
 
 import os, sys, time, platform, logging
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "core"))
 import bcr_lyapunov as BL  # sets SOLVER=reference: dense output
 import numpy as np
 import scipy
@@ -35,7 +35,7 @@ INSETS = ((1.85, 2.15, 2.0, 2.3), (2.0, 2.2, 2.0, 2.05))  # BCR's windows: dR/dt
 # style of make_figures_bcr.py (not imported: it creates its output folder on import)
 C1, C2 = "#2a78d6", "#eb6834"
 INK, INK2, MUTED = "#0b0b0b", "#52514e", "#9a9893"
-DW = 7.0
+CW = 3.4
 plt.rcParams.update(
     {
         "font.family": "serif",
@@ -88,15 +88,12 @@ def orbit(tmax):
 
 def figure(d, path):
     t, R1, X1, R2, X2 = d.T
-    fig, (a, b) = plt.subplots(1, 2, figsize=(DW, 2.6), gridspec_kw=dict(wspace=0.28))
-    a.plot([0, 1.5], [0, 1.5], ":", color=MUTED, lw=0.7)
-    a.plot(R1, R2, color=INK, **DOT)
-    a.set(xlim=(0, 4), ylim=(0, 1.5), xlabel=r"$R_1$, outermost radius", ylabel=r"$R_2$, innermost radius")
-    panel(a, "a")
+    fig, b = plt.subplots(figsize=(CW, 2.8))
     b.plot(X1, R1, color=C1, label="outermost", **DOT)
     b.plot(X2, R2, color=C2, label="innermost", **DOT)
     b.set(xlim=(-5, 5), ylim=(0, 4), xlabel=r"$dR/dt$", ylabel=r"radius $R$")
-    b.legend(loc="upper left", markerscale=8, handlelength=0.8)
+    b.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2,
+             markerscale=8, handlelength=0.8, borderaxespad=0)
     for (x0, x1, y0, y1), box in zip(INSETS, ([0.08, 0.07, 0.2, 0.25], [0.75, 0.07, 0.2, 0.25])):
         ins = b.inset_axes(box)
         # the outermost shell as lines, as in BCR's insets; broken where the curve leaves the window or the
@@ -107,10 +104,11 @@ def figure(d, path):
         ins.set(xlim=(x0, x1), ylim=(y0, y1))
         ins.set_xticks([x0, x1])
         ins.set_yticks([y0, y1])
-        ins.tick_params(labelsize=5.5, length=2, pad=1)
+        ins.tick_params(labelsize=6, length=2, pad=1)
+        for tick in ins.get_yticklabels():
+            tick.set_bbox(dict(facecolor="white", edgecolor="none", pad=0.15))
         for s in ins.spines.values():
             s.set_visible(True)
-    panel(b, "b")
     fig.savefig(path, metadata={"CreationDate": None})  # no timestamp: reruns give identical files
     plt.close(fig)
 

@@ -1,19 +1,25 @@
 \begin{table}[!tbp]
 \centering\small
-\caption{Orbit-classification criteria and supporting checks.
-Exponents and rates come from the variational tangent, with the Euclidean norm in $(R, 3\Mmid/\delta)$;
-time windows use middle-region Schwarzschild time.
-Linear growth: reference value for a tangent norm growing linearly over the stated window.}
+\caption{Orbit-classification criteria using the variational tangent and Euclidean norm in
+$(R,3\Mmid/\delta)$; times are middle-region Schwarzschild times.
+Windows and linear-growth references use nominal endpoints; measured rates use actual elapsed times between
+bounding returns. Linear growth: norm proportional to returns or time.
+On the radial cuts of Sec.~\ref{sec:layerdelta}, exponents $10^{-3}$--$10^{-2}$ per return receive longer follow-up.
+The regular-like test requires small absolute growth; the chaos test requires large positive growth,
+leaving a range for further assessment. Finite-time contraction alone does not establish regularity.
+Confirmation compares persistent growth at relative tolerance $10^{-12}$ and maximum step 0.02 (default)
+with $10^{-13}$ and 0.005 (tighter); it does not require convergence of rates in individual time blocks.
+In time blocks 2--4 at both settings, confirmed orbits have rates $\ge 2.5\times10^{-3}$, and controls have magnitudes $\le 1.5\times10^{-4}$.}
 \label{tab:criteria}
-\begin{tabular}{>{\raggedright}p{0.24\textwidth}>{\raggedright}p{0.29\textwidth}>{\raggedright}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}}
+\begin{tabular}{>{\raggedright}p{0.22\textwidth}>{\raggedright}p{0.27\textwidth}>{\raggedright}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}}
 \toprule
 Use & Quantity and window & Criterion & Linear growth \\
 \midrule
-Radial cuts, chaos test (Secs.~\ref{sec:layer},~\ref{sec:layerdelta}) & exponent per return, returns 2000--6000 & $> 3\times10^{-3}$ & $2.7\times10^{-4}$ \\
+Cuts through the saddle, chaos test (Secs.~\ref{sec:layer},~\ref{sec:layerdelta}) & exponent per return, returns 2000--6000 & $> 3\times10^{-3}$ & $2.7\times10^{-4}$ \\
 Radial cuts, regular-like (Sec.~\ref{sec:layerdelta}) & exponent per return, returns 2000--6000 & $|\lambda| < 10^{-3}$ & $2.7\times10^{-4}$ \\
 Survey, flagged (Sec.~\ref{sec:survey}) & rate per unit time, $[5000, 2\times10^4]$ & $> 10^{-3}$ & $9.2\times10^{-5}$ \\
-Fine grids at the ends, chaos detection (Sec.~\ref{sec:survey}) & rate per unit time, $[500, 2000]$ & $> 10^{-2}$ & $9.2\times10^{-4}$ \\
-Table~\ref{tab:edge}, chaotic starts & rate per unit time, four successive 5000-unit blocks, default and tighter settings & positive in every block at both settings (observed $\ge 3.6\times10^{-3}$) & $(0.6$--$1.4)\times10^{-4}$ (blocks 2--4) \\
+Tip grids, screening (Sec.~\ref{sec:survey}) & rate per unit time, $[500, 2000]$ & $> 10^{-2}$ & $9.2\times10^{-4}$ \\
+Confirmation of ranked tip-grid orbits (Sec.~\ref{sec:survey}) & rate per unit time, time blocks 2--4 of four nominal 5000-unit time blocks, default and tighter settings & $> 10^{-3}$ in every time block at both settings & $(0.6$--$1.4)\times10^{-4}$ \\
 \bottomrule
 \end{tabular}
 \end{table}

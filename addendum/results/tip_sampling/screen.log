@@ -1,0 +1,25 @@
+delta 0.006 small: 120 starts, 120 finite, > 1e-2: 2, max 0.025270799467809114, collapse 0, other stops 0
+delta 0.006 large: 120 starts, 120 finite, > 1e-2: 15, max 0.10141557034643817, collapse 0, other stops 0
+delta 0.01 small: 120 starts, 120 finite, > 1e-2: 21, max 0.143009981005412, collapse 0, other stops 0
+delta 0.01 large: 120 starts, 120 finite, > 1e-2: 27, max 0.1285039932517618, collapse 0, other stops 0
+delta 0.012 small: 120 starts, 120 finite, > 1e-2: 29, max 0.1828490660455043, collapse 0, other stops 0
+delta 0.012 large: 120 starts, 119 finite, > 1e-2: 38, max 0.1543935177558289, collapse 0, other stops 1
+delta 0.014 small: 120 starts, 120 finite, > 1e-2: 27, max 0.15706976452213608, collapse 0, other stops 0
+delta 0.014 large: 120 starts, 120 finite, > 1e-2: 43, max 0.1701843602628303, collapse 0, other stops 0
+delta 0.017 small: 120 starts, 120 finite, > 1e-2: 29, max 0.16442785484240557, collapse 0, other stops 0
+delta 0.017 large: 120 starts, 120 finite, > 1e-2: 56, max 0.15594132176149592, collapse 0, other stops 0
+delta 0.02 small: 120 starts, 120 finite, > 1e-2: 38, max 0.16559379398757784, collapse 0, other stops 0
+delta 0.02 large: 120 starts, 120 finite, > 1e-2: 64, max 0.17737974652355337, collapse 0, other stops 0
+delta 0.022 small: 120 starts, 120 finite, > 1e-2: 44, max 0.17066518865141148, collapse 0, other stops 0
+delta 0.022 large: 120 starts, 120 finite, > 1e-2: 70, max 0.18588741944389436, collapse 0, other stops 0
+delta 0.024 small: 120 starts, 120 finite, > 1e-2: 48, max 0.1303154052805229, collapse 0, other stops 0
+delta 0.024 large: 120 starts, 120 finite, > 1e-2: 73, max 0.1851232764664097, collapse 0, other stops 0
+delta 0.026 small: 120 starts, 120 finite, > 1e-2: 56, max 0.18919650577380345, collapse 0, other stops 0
+delta 0.026 large: 120 starts, 120 finite, > 1e-2: 79, max 0.16909493881334964, collapse 0, other stops 0
+delta 0.028 small: 120 starts, 120 finite, > 1e-2: 61, max 0.15810762190552177, collapse 0, other stops 0
+delta 0.028 large: 120 starts, 120 finite, > 1e-2: 83, max 0.16651757230398298, collapse 0, other stops 0
+delta 0.03 small: 120 starts, 120 finite, > 1e-2: 68, max 0.18705038368216478, collapse 0, other stops 0
+delta 0.03 large: 120 starts, 120 finite, > 1e-2: 89, max 0.1560130671744716, collapse 0, other stops 0
+delta 0.037 small: 120 starts, 120 finite, > 1e-2: 89, max 0.1844829418295656, collapse 0, other stops 0
+delta 0.037 large: 120 starts, 120 finite, > 1e-2: 100, max 0.19083428124020965, collapse 0, other stops 0
+wrote addendum/results/tip_sampling/screen.json; 2891 starts, 0 s

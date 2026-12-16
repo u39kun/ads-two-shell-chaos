@@ -7,7 +7,7 @@ delta 0.03 small R                      chart 0.09739 0.01450 0.05342 0.08029 | 
 delta 0.03 large R                      chart 0.01594 0.01126 0.01762 0.01735 | embedded 0.01593 0.01128 0.01736 0.01740 | max rate difference 2.6e-04, max |log distortion| 2.9
 delta 0.03 control (central)            chart 0.00112 0.00011 0.00005 -0.00010 | embedded 0.00109 0.00035 -0.00017 -0.00007 | max rate difference 2.4e-04, max |log distortion| 1.9
 delta 0.03 control (near small-R end)   chart 0.00137 0.00015 0.00008 0.00007 | embedded 0.00132 0.00015 0.00009 0.00005 | max rate difference 4.7e-05, max |log distortion| 2.2
-{'kind': 'elliptic', 'x': [0.789453034838267, 0.01863431912205782], 'return_time': 4.31991746424121, 'crossings': 2, 'rotation_number': 0.0671341629201053, 'period_returns': 14.895545822029169, 'period_time': 64.347528535989}
-{'kind': 'elliptic', 'x': [0.7894530348382667, 0.011559553298563875], 'return_time': 4.3199174642412155, 'crossings': 2, 'rotation_number': 0.06713416292010356, 'period_returns': 14.895545822029554, 'period_time': 64.34752853599075}
-{'kind': 'hyperbolic', 'x': [0.8252287054716384, 0.015118871254747887], 'return_time': 4.324914204173266, 'crossings': 2, 'multipliers': [0.8215590193721158, 1.217198005767449]}
+{'kind': 'elliptic', 'x': [0.7894196445789317, 0.01863906123736041], 'return_time': 4.320397019255449, 'crossings': 2, 'rotation_number': 0.0670459556785721, 'period_returns': 14.915142753638161, 'period_time': 64.43933829458781}
+{'kind': 'elliptic', 'x': [0.7894196445789325, 0.011554851195940038], 'return_time': 4.320397019255456, 'crossings': 2, 'rotation_number': 0.06704595567857154, 'period_returns': 14.915142753638287, 'period_time': 64.43933829458847}
+{'kind': 'hyperbolic', 'x': [0.8252648015858385, 0.015118905990794736], 'return_time': 4.324566727294247, 'crossings': 2, 'multipliers': [0.8215738925064358, 1.2171759705620984]}
 wrote results/bcr_section/chart_check.json; 15 s

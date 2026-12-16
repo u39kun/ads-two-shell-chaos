@@ -1,17 +1,17 @@
 cff-version: 1.2.0
 message: "If you use this code or its results, please cite it as below."
 type: software
-version: v2.0
-doi: 10.5281/zenodo.24187156
-date-released: 2026-11-12
+version: v3.0
+doi: 10.5281/zenodo.25273076
+date-released: 2026-12-15
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.24187156
-    description: "Version v2.0, the version archived for the paper"
+    value: 10.5281/zenodo.25273076
+    description: "Version v3.0, the version archived for the paper"
   - type: doi
     value: 10.5281/zenodo.23724492
     description: "All versions; resolves to the latest"
-title: "ads-two-shell-chaos: code and data for \"Interacting shells in anti-de Sitter space revisited: an invariant measure, regular orbits, and chaos\""
+title: "ads-two-shell-chaos: code and data for \"Interacting shells in anti-de Sitter space: Poincaré section, chaos, and an invariant measure\""
 authors:
   - family-names: Sako
     given-names: Yusaku

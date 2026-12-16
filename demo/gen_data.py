@@ -20,10 +20,11 @@ import sys, os, json
 import numpy as np
 
 CODE = os.path.abspath(sys.argv[1])
-sys.path.insert(0, CODE)
+sys.path.insert(0, os.path.join(CODE, "core"))
 os.chdir(CODE)
 from common import N  # noqa: E402
 import tangent_map as TM  # noqa: E402
+import bcr5  # noqa: E402
 
 W = 0.2
 EPS = 5e-5  # twin offset: in R at the section start, or in both initial radii for BCR's initial data
@@ -156,7 +157,7 @@ def main():
     out = sys.argv[2]
     S = json.load(open("results/bcr_section/bcr_section.json"))
     E1, E2, SAD = [fp["x"] for fp in S["fixed_points"]]
-    m0, M0 = 0.00815, 0.03
+    m0, M0 = bcr5.M, bcr5.MASSES[2]
     d = 0.03
     m2 = 0.9 * 20 ** (-0.4) * d
     orbits = [

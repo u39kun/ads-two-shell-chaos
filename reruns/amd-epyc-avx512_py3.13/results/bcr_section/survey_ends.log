@@ -22,4 +22,4 @@ small R: delta 0.03: 195 starts; rate > 1e-3: 79, > 1e-2: 8; collapse: 0; other 
 large R: delta 0.03: 77 starts; rate > 1e-3: 29, > 1e-2: 11; collapse: 0; other stops: 0
 small R: delta 0.037: 191 starts; rate > 1e-3: 90, > 1e-2: 26; collapse: 0; other stops: 0
 large R: delta 0.037: 77 starts; rate > 1e-3: 34, > 1e-2: 20; collapse: 0; other stops: 0
-wrote results/bcr_section/survey_ends.json; 3287 starts, 147 s
+wrote results/bcr_section/survey_ends.json; 3287 starts, 143 s

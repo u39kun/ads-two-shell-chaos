@@ -150,7 +150,7 @@ button.ctl.primary { background: var(--ink); color: var(--paper); border-color: 
   <aside class="side">
   <header>
     <div class="top-row">
-      <div class="eyebrow">Interacting shells in anti-de Sitter space revisited</div>
+      <div class="eyebrow">Interacting shells in anti-de Sitter space</div>
       <button class="theme-btn" id="theme" type="button"></button>
     </div>
     <h1>Two-Shell AdS Orbits</h1>
@@ -223,7 +223,7 @@ button.ctl.primary { background: var(--ink); color: var(--paper); border-color: 
         <span><i class="sw" style="color:var(--ink-2);border-top-width:1px"></i>edge of the map</span>
         <span><i class="fp-ell"></i>elliptic fixed point</span><span><svg class="fp-sad" viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0L10 10M0 10L10 0"/></svg>saddle</span>
       </div>
-      <figcaption><details><summary>How to read this panel</summary>Head-on crossings, with A moving out from the inside and B moving in: crossing radius R against 100 M<sub>mid</sub>, where M<sub>mid</sub> is the mass between the shells just before the crossing, which is shell A's energy; (R, 100 M<sub>mid</sub>) is also the chart in which distances are measured. Blue points show the orbit's past crossings; gray points show reference orbits. The blue disk and large pink ring highlight a recent matched pair of orbit and twin crossings, joined by a dashed line when they are apart. If no recent pair is available, only the orbit's latest crossing is highlighted. A regular orbit's twin drifts along a nearby closed curve; a chaotic orbit's twin can separate across the region visited in the run. <b>Include overtaking</b> adds, in the same chart and in yellow, the orbit's overtaking crossings with A inside, with both shells moving in or both moving out, which the map leaves out. The thin outline bounds the section's main admissible component: shell A is at a turning point on the lower edge, shell B on the upper edge. The pointed ends are limiting states with both shells at turning points. Other allowed components are not shown. <span class="note-type" id="type-note"></span></details></figcaption>
+      <figcaption><details><summary>How to read this panel</summary>Head-on crossings, with A moving out from the inside and B moving in: crossing radius R against 100 M<sub>mid</sub>, where M<sub>mid</sub> is the mass between the shells just before the crossing, which is shell A's energy; (R, 100 M<sub>mid</sub>) is also the chart in which distances are measured. Blue points show the orbit's past crossings; gray points show reference orbits. The blue disk and large pink ring highlight a recent matched pair of orbit and twin crossings, joined by a dashed line when they are apart. If no recent pair is available, only the orbit's latest crossing is highlighted. A regular orbit's twin drifts along nearby section arcs; a chaotic orbit's twin can separate across the region visited in the run. <b>Include overtaking</b> adds, in the same chart and in yellow, the orbit's overtaking crossings with A inside, with both shells moving in or both moving out, which the map leaves out. The thin outline bounds the section's main admissible component: shell A is at a turning point on the lower edge, shell B on the upper edge. The pointed ends are limiting states with both shells at turning points. Other allowed components are not shown. <span class="note-type" id="type-note"></span></details></figcaption>
     </figure>
   </div>
 
@@ -247,10 +247,10 @@ button.ctl.primary { background: var(--ink); color: var(--paper); border-color: 
   <div class="tip-text" id="tip-orbits" role="tooltip" hidden>Other initial data can collapse into a black hole. BCR's type (ii) family includes both collapsing and long-lived oscillating runs; a threshold measured over a finite time is not an asymptotic stability boundary. How far out a shell can go depends on w, the ratio of its pressure to its energy density. For w &lt; 1/2, as here (w = 0.2), the potential prevents a shell from reaching the AdS boundary, so its reflecting condition is never used in this demo. For w &gt; 1/2, an expanding shell can reach the boundary in finite middle-region time; BCR impose a reflecting condition there.</div>
 
   <footer class="notes">
-    <p class="paper-ref">This interactive demo is based on the paper <a href="https://doi.org/10.5281/zenodo.23726357" target="_blank" rel="noopener">“Interacting shells in anti-de Sitter space revisited: an invariant measure, regular orbits, and chaos”</a> by Yusaku Sako.</p>
+    <p class="paper-ref">This interactive demo is based on the paper <a href="https://doi.org/10.5281/zenodo.23726357" target="_blank" rel="noopener">“Interacting shells in anti-de Sitter space: Poincaré section, chaos, and an invariant measure”</a> by Yusaku Sako.</p>
     <p class="code-link">Code and data: <a href="https://github.com/u39kun/ads-two-shell-chaos" target="_blank" rel="noopener">github.com/u39kun/ads-two-shell-chaos</a>.</p>
     <details class="more"><summary>About the data</summary>
-    <p>The trajectories were computed with the paper's DOP853 implementations at relative tolerance 10<sup>−12</sup>, with crossings located numerically. The two orbits from Fig. 3 use the same variational-tangent integrator and settings; their unrounded section points are checked against the saved paper trajectories. Crossings within each return come from a one-return solver run. The orbit near the section's ends uses the Fig. 7 start, (R, 100 M<sub>mid</sub>) = (0.19, 1.575), and solver settings; the section outline comes from that calculation. The browser animates each flight from rounded crossing states using RK4; the distance chart instead uses separations computed offline from unrounded section points and stored to three significant figures. All seven orbits use w = 0.2 and total mass 0.03. Six use BCR's printed m = 0.00815; BCR-T2 uses m = 0.9 × 20<sup>−0.4</sup> × 0.03. The BCR-5 example follows the printed-mass convention of the long-run tests, rather than the formula-mass comparison in Fig. 4a. The labels summarize the paper's finite-time diagnostics. R and middle-region Schwarzschild time t are in units of the AdS radius, with G = c = 1.</p>
+    <p>The trajectories were computed with the paper's DOP853 implementations at relative tolerance 10<sup>−12</sup>, with crossings located numerically. The two orbits from Fig. 3 use the same variational-tangent integrator and settings; their unrounded section points are checked against the saved paper trajectories. Crossings within each return come from a one-return solver run. The orbit near the section's ends uses the Fig. 7 start, (R, 100 M<sub>mid</sub>) = (0.19, 1.575), and solver settings; the section outline comes from that calculation. The browser animates each flight from rounded crossing states using RK4; the distance chart instead uses separations computed offline from unrounded section points and stored to three significant figures. All seven orbits use w = 0.2, total mass 0.03, and the shell mass m = 0.9 × 20<sup>−0.4</sup> × 0.03 ≈ 0.0081461 of BCR's original data (their paper prints 0.00815). The labels summarize the paper's finite-time diagnostics. R and middle-region Schwarzschild time t are in units of the AdS radius, with G = c = 1.</p>
     </details>
   </footer>
 </div>
@@ -263,13 +263,13 @@ button.ctl.primary { background: var(--ink); color: var(--paper); border-color: 
 (() => {
   const D = JSON.parse(document.getElementById("orbit-data").textContent);
   const META = {
-    example: { tag: "regular", desc: "Correctly evolved BCR-5 data at the printed mass m = 0.00815: both shells at R = 1, inner one contracting. A closed section curve around both islands." },
+    example: { tag: "regular", desc: "Correctly evolved BCR-5 data: both shells at R = 1, inner one contracting. Two head-on arcs, one on each side of the saddle, joined through overtaking crossings (turn on Include overtaking)." },
     layer: { tag: "chaotic", desc: "Started 10⁻⁴ from the saddle. Wanders through both lobes in a band along the separatrix." },
-    outside: { tag: "regular", desc: "Started 0.07 from the saddle, just outside the chaotic band. A closed curve." },
+    outside: { tag: "regular", desc: "Started 0.07 from the saddle, just outside the chaotic band. Two head-on arcs joined through overtaking crossings." },
     island: { tag: "regular", desc: "Started near the elliptic point where A carries about 62% of the energy. A loop around that island." },
     fixed: { tag: "periodic", desc: "Started at the numerically located elliptic fixed point. The shells repeat their motion each return, so their section points nearly coincide; the twin traces a small loop nearby." },
     ends: { tag: "chaotic", desc: "Started near the small-R end of the map. Mostly overtaking crossings; its head-on crossings jump between the map's two pointed ends." },
-    typeii: { tag: "regular", desc: "BCR's type (ii) family: both shells at R = 1.5. A large closed curve far from the saddle." },
+    typeii: { tag: "regular", desc: "BCR's type (ii) family: both shells at R = 1.5. Two widely separated head-on arcs far from the saddle." },
   };
   const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
   const sup = (n) => String(n).split("").map((c) => SUP[c] ?? c).join("");

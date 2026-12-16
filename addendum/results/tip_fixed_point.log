@@ -1,0 +1,5 @@
+elliptic center (R, 100 M_mid) = [0.1862981607355191, 1.5711192066156354]
+rtol 1e-12, step 0.02: residual 3.54e-15, trace -1.492712, 6 crossings per return
+rtol 1e-13, step 0.005: residual 2.48e-15, trace -1.492712, 6 crossings per return
+stored control: 2224 head-on points, mean absolute winding 0.399222 turns per return
+wrote addendum/results/tip_fixed_point.json

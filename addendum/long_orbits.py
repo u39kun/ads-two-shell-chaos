@@ -1,10 +1,10 @@
-"""Addendum: the t = 2e5 runs quoted in App. C.4 ("Long-run crossing coverage"), at BCR's Fig. 5
-parameters, with the event-located solver and the settings of ../bcr_section_overview.py (anchor 1, rtol 1e-12,
+"""Addendum: the t = 2e5 runs quoted in App. C 4 f ("Long-run crossing coverage"), at BCR's Fig. 5
+parameters, with the event-located solver and the settings of ../core/bcr_section_overview.py (anchor 1, rtol 1e-12,
 atol 1e-14, steps up to 0.02).
 
   end orbit    the chaotic orbit of Fig. 7, started at (R, 100 M_mid) = (0.19, 1.575): every crossing,
                classified by radius (R < 0.4, 0.4-2.0, R > 2.0), by which shell is inside, and as head-on (shells
-               moving in opposite directions) or overtaking. The paper quotes that its ~40000 crossings at
+               moving in opposite directions) or overtaking. The paper quotes that its 38000 crossings at
                0.4 < R < 2.0 are all overtaking, so none is on the head-on section.
   saddle starts  eight starts within 1e-3 of the saddle of ../results/bcr_section/bcr_section.json in the chart
                (R, 100 M_mid): R +- 1e-9, 1e-5, 1e-3 and 100 M_mid +- 1e-3. The paper quotes their head-on section
@@ -14,7 +14,7 @@ usage: python addendum/long_orbits.py results/bcr_section/bcr_section.json OUT.j
 
 import os, sys, json, time, argparse
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "core"))
 import numpy as np
 from multiprocessing import Pool
 import bcr_section as BS
@@ -59,7 +59,7 @@ def run(args):
         for sh in ("A", "B")
         for ho, kind in ((True, "head-on"), (False, "overtaking"))
     }
-    sec = (inner == "A") & (va > 0) & (vb < 0)  # the head-on section of the paper (Sec. 2)
+    sec = (inner == "A") & (va > 0) & (vb < 0)  # the head-on section of the paper (Sec. II)
     rs = r[sec]
     return dict(
         label=label,

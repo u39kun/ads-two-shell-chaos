@@ -1,3 +1,3 @@
-strip 2.5e-05: 68 crossings; rms (degree 6-10) 1.38e-09 1.37e-09 1.37e-09 1.37e-09 1.37e-09; drift -4.56e-09 per 1e5; rms with drift removed 3.2e-10
-strip 5.0e-05: 136 crossings; rms (degree 6-10) 1.35e-09 1.35e-09 1.35e-09 1.35e-09 1.35e-09; drift -4.56e-09 per 1e5; rms with drift removed 2.8e-10
-strip 1.0e-04: 272 crossings; rms (degree 6-10) 1.43e-09 1.36e-09 1.36e-09 1.36e-09 1.36e-09; drift -4.58e-09 per 1e5; rms with drift removed 2.8e-10
+strip 2.5e-05: 68 crossings; rms (degree 6-10) 2.02e-09 2.02e-09 2.02e-09 2.01e-09 2.01e-09; drift -6.56e-09 per 1e5; rms with drift removed 5.9e-10
+strip 5.0e-05: 135 crossings; rms (degree 6-10) 2.01e-09 2.01e-09 2.01e-09 2.01e-09 2.00e-09; drift -6.68e-09 per 1e5; rms with drift removed 5.4e-10
+strip 1.0e-04: 270 crossings; rms (degree 6-10) 2.06e-09 2.02e-09 2.02e-09 2.02e-09 2.02e-09; drift -6.72e-09 per 1e5; rms with drift removed 5.4e-10

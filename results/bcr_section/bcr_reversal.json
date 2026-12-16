@@ -4,7 +4,7 @@
  "cases": [
   {
    "case": "Fig. 5 example",
-   "m": 0.00815,
+   "m": 0.00814613805433597,
    "total_mass": 0.03,
    "R_i": 1.0,
    "t0": 10.0,
@@ -14,27 +14,27 @@
      "crossings_forward": 139,
      "crossings_back": 135,
      "same_order": true,
-     "max_state_difference": 1.5577761303120496e-11,
-     "max_mass_difference": 3.4871411314085776e-14,
-     "seconds": 0.05271434783935547
+     "max_state_difference": 1.5302425993013458e-11,
+     "max_mass_difference": 3.384098556935555e-14,
+     "seconds": 0.051667213439941406
     },
     {
      "T": 3000.0,
-     "crossings_forward": 1397,
-     "crossings_back": 1393,
+     "crossings_forward": 1398,
+     "crossings_back": 1394,
      "same_order": true,
-     "max_state_difference": 3.2610723010861875e-09,
-     "max_mass_difference": 8.84618246710378e-12,
-     "seconds": 0.5256669521331787
+     "max_state_difference": 1.8576049864993394e-09,
+     "max_mass_difference": 6.782796546644931e-12,
+     "seconds": 0.5048553943634033
     },
     {
      "T": 20000.0,
      "crossings_forward": 9320,
      "crossings_back": 9316,
      "same_order": true,
-     "max_state_difference": 2.3926480650915405e-07,
-     "max_mass_difference": 8.218276146415571e-10,
-     "seconds": 3.5974502563476562
+     "max_state_difference": 3.5474400909840664e-07,
+     "max_mass_difference": 1.228784903689606e-09,
+     "seconds": 3.377809524536133
     }
    ]
   },
@@ -52,7 +52,7 @@
      "same_order": true,
      "max_state_difference": 4.1315162402355554e-10,
      "max_mass_difference": 1.3086623798508334e-13,
-     "seconds": 0.5381803512573242
+     "seconds": 0.5047268867492676
     },
     {
      "T": 20000.0,
@@ -61,7 +61,7 @@
      "same_order": true,
      "max_state_difference": 3.267125770478607e-07,
      "max_mass_difference": 1.243446127313641e-10,
-     "seconds": 3.6052966117858887
+     "seconds": 3.4559943675994873
     }
    ]
   },
@@ -79,7 +79,7 @@
      "same_order": true,
      "max_state_difference": 9.006886347862064e-10,
      "max_mass_difference": 4.763672095675631e-13,
-     "seconds": 0.5364196300506592
+     "seconds": 0.5065929889678955
     },
     {
      "T": 20000.0,
@@ -88,7 +88,7 @@
      "same_order": true,
      "max_state_difference": 6.301184707624419e-07,
      "max_mass_difference": 1.6432800068605369e-09,
-     "seconds": 3.5901432037353516
+     "seconds": 3.3903493881225586
     }
    ]
   },
@@ -106,7 +106,7 @@
      "same_order": true,
      "max_state_difference": 1.751590013032711e-07,
      "max_mass_difference": 5.0231891562946274e-11,
-     "seconds": 0.5546205043792725
+     "seconds": 0.5317878723144531
     },
     {
      "T": 20000.0,
@@ -115,7 +115,7 @@
      "same_order": true,
      "max_state_difference": 4.139620440435365e-06,
      "max_mass_difference": 5.961987393360291e-09,
-     "seconds": 3.5754518508911133
+     "seconds": 3.3932173252105713
     }
    ]
   }

@@ -1,0 +1,31 @@
+series: 5598 rows; copied rule matches the archived count in 5598; signed outcome differs from copied in 55 (64 s)
+refinement: 105 rows at 5 settings (94 s)
+survivors: 24 rows to t = 1e5, 3 to t = 1e6 (199 s)
+brackets: 4 transitions (352 s)
+{
+ "rows": 5598,
+ "delta": [
+  0.03698,
+  0.06499999999999692
+ ],
+ "copied_matches_archive": 5598,
+ "signed_differs_from_copied": 55,
+ "last_changed_delta": 0.03742999999999995,
+ "signed_survives_to_1000": 24,
+ "survivors_delta": [
+  0.03698,
+  0.03709499999999999
+ ],
+ "survivors_reaching_1e5": 24,
+ "survivors_reaching_1e6": 3,
+ "changed_counts": {
+  "13 to 15": 7,
+  "11 to 13": 24
+ },
+ "equal_count_rows_with_reversal": 185,
+ "equal_count_rows_with_different_cutoff_time": 184,
+ "max_cutoff_time_difference_at_equal_count": 0.7127926155185804,
+ "last_delta_with_reversal": 0.03825499999999986,
+ "min_crossing_gap": 2.10508226032357
+}
+wrote addendum/results/collapse_counts.json in 352 s

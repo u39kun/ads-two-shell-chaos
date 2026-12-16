@@ -1,0 +1,87 @@
+{
+ "scans": [
+  {
+   "label": "bcr5",
+   "delta": 0.03,
+   "m": 0.00814613805433597,
+   "max_step": 1e-06,
+   "R_horizon": 0.05978629975215165,
+   "R_tip": 0.06261656097355288,
+   "starts": 18582,
+   "dropped": 458,
+   "statuses": {
+    "horizon_approach": 18582
+   },
+   "collapsed": 18582,
+   "latest_stop": 0.06598562683890578,
+   "starts_with_overtaking": 5158,
+   "starts_with_headon_B_inside": 0,
+   "selected_returns": 0,
+   "crossings_max": 18454,
+   "smallest_x_with_overtaking": 0.8450000000000005,
+   "largest_x_without_crossing": 0.940000000000001
+  },
+  {
+   "label": "bcr5_step2e-6",
+   "delta": 0.03,
+   "m": 0.00814613805433597,
+   "max_step": 2e-06,
+   "R_horizon": 0.05978629975215165,
+   "R_tip": 0.06261656097355288,
+   "starts": 18582,
+   "dropped": 458,
+   "statuses": {
+    "horizon_approach": 18582
+   },
+   "collapsed": 18582,
+   "latest_stop": 0.06598562683886605,
+   "starts_with_overtaking": 5158,
+   "starts_with_headon_B_inside": 0,
+   "selected_returns": 0,
+   "crossings_max": 18436,
+   "smallest_x_with_overtaking": 0.8450000000000005,
+   "largest_x_without_crossing": 0.940000000000001
+  },
+  {
+   "label": "delta0.037",
+   "delta": 0.037,
+   "m": 0.010046903600347696,
+   "max_step": 2e-06,
+   "R_horizon": 0.07360129076745467,
+   "R_tip": 0.08507725795623328,
+   "starts": 18610,
+   "dropped": 430,
+   "statuses": {
+    "horizon_approach": 18610
+   },
+   "collapsed": 18610,
+   "latest_stop": 0.1751669264091433,
+   "starts_with_overtaking": 9356,
+   "starts_with_headon_B_inside": 1371,
+   "selected_returns": 0,
+   "crossings_max": 28884,
+   "smallest_x_with_overtaking": 0.7135416666666664,
+   "largest_x_without_crossing": 0.8450000000000005
+  }
+ ],
+ "step_comparison": {
+  "scans": [
+   "bcr5",
+   "bcr5_step2e-6"
+  ],
+  "max_steps": [
+   1e-06,
+   2e-06
+  ],
+  "starts": 18582,
+  "same_status": 18582,
+  "same_overtaking_starts": 18582,
+  "selected_returns": [
+   0,
+   0
+  ],
+  "crossing_counts_differ": 61,
+  "largest_count_difference": 18,
+  "largest_tip_distance_among_differing": 9.827430424991235e-09
+ }
+}

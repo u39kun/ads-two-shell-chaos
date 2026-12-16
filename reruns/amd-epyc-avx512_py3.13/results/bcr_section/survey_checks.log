@@ -7,4 +7,4 @@ delta 0.03 small R                     (0.182, 0.525): overtaking 77.4%, head-on
 delta 0.03 large R                     (2.308, 0.508): overtaking 62.9%, head-on near ends 1314/0/649; default [0.0159, 0.0113, 0.0176, 0.0174]; tight [0.019, 0.0149, 0.0203, 0.0184]
 delta 0.03 control (central)           (0.944, 0.492): overtaking 10.5%, head-on near ends 949/3215/0; default [0.0011, 0.0001, 0.0, -0.0001]; tight [0.0011, 0.0001, 0.0, -0.0001]
 delta 0.03 control (near small-R end)  (0.246, 0.543): overtaking 48.9%, head-on near ends 1458/0/1097; default [0.0014, 0.0001, 0.0001, 0.0001]; tight [0.0014, 0.0001, 0.0001, 0.0001]
-wrote results/bcr_section/survey_checks.json; 81 s
+wrote results/bcr_section/survey_checks.json; 54 s

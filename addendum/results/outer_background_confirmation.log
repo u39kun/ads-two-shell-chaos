@@ -1,0 +1,8 @@
+R0=2.302113988: confirmed chaotic
+  default: blocks [0.0169606598, 0.0184084754, 0.0109156277, 0.00624420992], status ok, passes True
+  tight: blocks [0.0181248166, 0.0187655026, 0.0144123266, 0.011410664], status ok, passes True
+  fold-regular norm: blocks [0.0168007468, 0.0183631585, 0.0110057342, 0.00626246335], passes True
+R0=2.362719398: confirmed chaotic
+  default: blocks [0.00229464128, 0.00147893359, 0.0011160257, 0.00152988108], status ok, passes True
+  tight: blocks [0.00229464101, 0.0014765563, 0.00230014279, 0.0753477523], status ok, passes True
+  fold-regular norm: blocks [0.00214158147, 0.00143076874, 0.00108676408, 0.00150371567], passes True
